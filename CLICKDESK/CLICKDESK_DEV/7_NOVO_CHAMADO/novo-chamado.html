@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Clickdesk — Novo chamado</title>
+
+  <!-- CSS GLOBAL -->
+  <link rel="stylesheet" href="../shared/styles/clickdesk-base.css" />
+  <link rel="stylesheet" href="../shared/styles/photo-upload.css" />
+
+  <!-- CSS ESPECÍFICO -->
+  <link rel="stylesheet" href="./novo-chamado.css" />
+
+</head>
+
+<body>
+  <div class="app-shell">
+
+    <!-- Sidebar -->
+    <aside class="sidebar" aria-label="Navegação principal">
+      <div class="brand">
+        <h1 class="logo">Clickdesk</h1>
+      </div>
+
+      <div class="nav-wrapper">
+        <nav class="nav" aria-label="Menu principal">
+          <a class="nav-item" href="../6_DASHBOARD/dashboard.html">Dashboard</a>
+          <a class="nav-item active" href="novo-chamado.html" aria-current="page">Novo chamado</a>
+          <a class="nav-item" href="../9_MEUS_CHAMADOS/meus-chamado.html">Meus chamados</a>
+          <a class="nav-item" href="../10_FAQ/faq.html">FAQ</a>
+        </nav>
+      </div>
+
+      <div class="sidebar-footer">
+        <div class="user-menu">
+          <button class="user-avatar" id="userMenuBtn"></button>
+          <div class="user-dropdown" id="userDropdown" hidden>
+            <div class="user-dropdown-info">
+              <div id="userName">Usuário</div>
+              <div id="userEmail">email@example.com</div>
+            </div>
+
+            <div class="user-dropdown-menu">
+              <button class="user-dropdown-item" id="changePhotoBtn">Alterar foto</button>
+              <button class="user-dropdown-item logout-btn" id="logoutBtn">Sair</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Conteúdo -->
+    <main class="content">
+      <header class="topbar">
+        <h1 class="page-title page-title--accent">Novo Chamado</h1>
+      </header>
+
+      <section class="main-area">
+        <div class="container">
+          <div class="card" style="padding: 40px 60px;">
+
+            <form id="ticketForm" novalidate>
+              <h2 style="margin-bottom: 32px;">Informações do Chamado</h2>
+
+              <!-- Linha 1 -->
+              <div style="display: grid; grid-template-columns: 3fr 1.5fr; gap: 32px; margin-bottom: 20px;">
+                <div>
+                  <label for="titulo" class="label">Título *</label>
+                  <input id="titulo" name="titulo" type="text" class="input" required />
+                </div>
+
+                <div>
+                  <label for="categoria" class="label">Categoria *</label>
+                  <select id="categoria" name="categoria" class="input" required>
+                    <option value="">Selecione</option>
+                    <option value="HARDWARE">Hardware</option>
+                    <option value="SOFTWARE">Software</option>
+                    <option value="REDE">Rede</option>
+                    <option value="ACESSO">Acesso</option>
+                    <option value="OUTROS">Outros</option>
+                  </select>
+                </div>
+              </div>
+
+              <!-- Linha 2 -->
+              <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 32px; margin-bottom: 20px;">
+                <!-- REMOVIDO DEPARTAMENTO (IA decide severity) -->
+
+                <div>
+                  <label for="localizacao" class="label">Localização</label>
+                  <input id="localizacao" name="localizacao" type="text" class="input" />
+                </div>
+              </div>
+
+              <!-- Linha 3 -->
+              <div style="display: grid; grid-template-columns: 2fr 1fr; gap: 32px;">
+                <div>
+                  <label for="descricao" class="label">Descrição *</label>
+                  <textarea id="descricao" name="descricao" class="input" rows="6" required></textarea>
+                </div>
+
+                <div>
+                  <label class="label">Anexos (opcional)</label>
+                  <input type="file" id="anexos" multiple style="display:none;">
+                  <div class="file-upload-area" onclick="document.getElementById('anexos').click();">
+                    Clique para adicionar arquivos
+                  </div>
+                  <ul id="listaAnexos"></ul>
+                </div>
+              </div>
+
+              <!-- Botões -->
+              <div style="display: flex; justify-content: flex-end; margin-top: 20px;">
+                <button type="button" class="btn btn-secondary" onclick="history.back()">Cancelar</button>
+                <button type="submit" class="btn btn-primary">Criar Chamado</button>
+              </div>
+
+            </form>
+          </div>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <!-- Script da página -->
+  <script src="../shared/scripts/ApiService.js"></script>
+<script src="./novo-chamado.js"></script>
+
+
+</body>
+</html>

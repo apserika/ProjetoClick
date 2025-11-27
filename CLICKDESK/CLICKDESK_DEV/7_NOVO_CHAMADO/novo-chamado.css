@@ -1,0 +1,337 @@
+/* ------------------------------
+   VARIÁVEIS
+------------------------------ */
+:root {
+  --bg-app: #EDE6D9;
+  --surface: #F5EFE6;
+  --surface-2: #F7F3EC;
+
+  --brand: #F28A1A;
+  --brand-600: #E1780E;
+
+  --ink: #1E2A22;
+  --muted-ink: #6F6F6F;
+
+  --outline: #D5D0C7;
+  --outline-strong: #C9C3B8;
+
+  --field: #FFFFFF;
+
+  --radius-xxl: 18px;
+  --radius-xl: 16px;
+  --radius-lg: 12px;
+  --radius-md: 10px;
+
+  --shadow-md: 0 10px 24px rgba(0,0,0,.10);
+
+  --sidebar-w: 240px;
+  --sidebar-w-collapsed: 82px;
+
+  font-family: system-ui, sans-serif;
+}
+
+* { box-sizing: border-box; }
+
+/* ------------------------------
+   LAYOUT GERAL
+------------------------------ */
+.app-shell {
+  display: flex;
+  min-height: 100vh;
+}
+
+.sidebar {
+  width: var(--sidebar-w);
+  background: linear-gradient(180deg,#F2EEE7 0%,#EFEAE2 100%);
+  border-right: 1px solid var(--outline);
+  padding: 18px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  border-top-right-radius: var(--radius-xxl);
+  border-bottom-right-radius: var(--radius-xxl);
+  transition: width .3s ease;
+}
+
+/* MODO COLAPSADO (CELULAR/TABLET) */
+.sidebar.collapsed {
+  width: var(--sidebar-w-collapsed);
+  align-items: center;
+}
+
+.sidebar.collapsed .nav-label,
+.sidebar.collapsed #userName,
+.sidebar.collapsed #userEmail {
+  display: none !important;
+}
+
+.logo {
+  font-size: 26px;
+  font-weight: 900;
+  color: var(--brand);
+  transition: .3s;
+}
+
+.sidebar.collapsed .logo {
+  font-size: 18px;
+}
+
+/* ------------------------------
+   NAV
+------------------------------ */
+.nav {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.nav-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 12px;
+  border-radius: var(--radius-lg);
+  text-decoration: none;
+  color: var(--ink);
+  border: 1px solid transparent;
+  transition: background .2s, border-color .2s;
+}
+
+.nav-item:hover {
+  background:#F2EBE2;
+  border-color:#EDE5DA;
+}
+
+.nav-item.active {
+  background:#F2EBE2;
+  border-color:#E6DFD2;
+}
+
+.nav-label {
+  font-weight: 700;
+}
+
+/* ------------------------------
+   CONTEÚDO
+------------------------------ */
+.content {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.page-title {
+  font-size: 28px;
+  font-weight: 900;
+  color: var(--brand);
+}
+
+/* ------------------------------
+   FORM
+------------------------------ */
+.card {
+  background: var(--surface);
+  border-radius: var(--radius-xl);
+  padding: 40px 60px;
+  border: 1px solid var(--outline);
+  box-shadow: var(--shadow-md);
+}
+
+.label {
+  font-weight: 700;
+  margin-bottom: 6px;
+  display: block;
+}
+
+.input,
+textarea,
+select {
+  width: 100%;
+  padding: 12px 14px;
+  border-radius: var(--radius-lg);
+  border: 2px solid var(--outline-strong);
+  font-size: 14px;
+  background: var(--field);
+  transition: border-color .2s, box-shadow .2s;
+}
+
+.input:focus,
+textarea:focus,
+select:focus {
+  border-color: var(--brand);
+  box-shadow: 0 0 0 4px rgba(242,138,26,.15);
+}
+
+/* ÁREA DE ANEXOS */
+.file-upload-area {
+  border: 2px dashed var(--outline);
+  padding: 24px;
+  border-radius: var(--radius-lg);
+  height: 150px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  background: #f8f9fa;
+  text-align: center;
+  cursor: pointer;
+  transition: .3s;
+}
+
+.file-upload-area:hover {
+  border-color: var(--brand);
+}
+
+#listaAnexos {
+  list-style: none;
+  margin-top: 12px;
+  padding: 0;
+}
+
+#listaAnexos li {
+  padding: 8px 12px;
+  background: #f0f0f0;
+  border-radius: 10px;
+  margin-bottom: 8px;
+  display:flex;
+  justify-content: space-between;
+}
+
+/* ------------------------------
+   BOTÕES
+------------------------------ */
+.btn {
+  padding: 12px 18px;
+  border-radius: var(--radius-lg);
+  font-weight: 800;
+  border: none;
+  cursor: pointer;
+}
+
+.btn-primary {
+  background: var(--brand);
+  color: #fff;
+}
+
+.btn-primary:hover {
+  background: var(--brand-600);
+}
+
+/* ------------------------------
+   RESPONSIVIDADE REAL 🔥
+------------------------------ */
+
+/* 🔹 Tablets */
+@media (max-width: 1024px) {
+  .sidebar {
+    width: var(--sidebar-w-collapsed);
+  }
+  .nav-label {
+    display: none;
+  }
+
+  .card {
+    padding: 30px 32px;
+  }
+}
+
+/* 🔹 Telas médias (form empilha DUAS COLUNAS → UMA) */
+@media (max-width: 840px) {
+
+  .card {
+    padding: 24px;
+  }
+
+  .page-title {
+    font-size: 22px;
+  }
+
+  /* Ajusta todas as grid de duas colunas */
+  .card div[style*="grid-template-columns"] {
+    grid-template-columns: 1fr !important;
+  }
+}
+
+/* 🔹 Celular */
+@media (max-width: 560px) {
+
+  .sidebar {
+    position: fixed;
+    z-index: 9999;
+    height: 100vh;
+  }
+
+  main.content {
+    margin-left: var(--sidebar-w-collapsed);
+  }
+
+  .card {
+    padding: 20px;
+  }
+
+  textarea {
+    min-height: 120px;
+  }
+
+  .file-upload-area {
+    height: 120px;
+  }
+
+  button.btn {
+    width: 100%;
+  }
+
+  /* ------------------------------
+   BOTÃO HAMBURGUER
+------------------------------ */
+
+.sidebar-toggle {
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  padding: 8px;
+  border-radius: 10px;
+  transition: background .2s;
+}
+
+.sidebar-toggle:hover {
+  background: rgba(0,0,0,0.08);
+}
+
+/* ------------------------------
+   ANIMAÇÃO DO MENU RETRÁTIL
+------------------------------ */
+
+.sidebar {
+  transition: width .3s ease, padding .3s ease;
+}
+
+.sidebar.collapsed {
+  width: var(--sidebar-w-collapsed);
+  padding-left: 8px;
+  padding-right: 8px;
+  overflow: hidden;
+}
+
+.sidebar.collapsed .nav-item {
+  justify-content: center;
+  padding: 10px 0;
+}
+
+.sidebar.collapsed .nav-label {
+  display: none !important;
+}
+
+.sidebar.collapsed .logo {
+  font-size: 20px;
+}
+
+/* O conteúdo se ajusta automaticamente */
+.content {
+  transition: margin-left .3s ease;
+}
+
+body.sidebar-collapsed .content {
+  margin-left: var(--sidebar-w-collapsed);
+}
+
+}

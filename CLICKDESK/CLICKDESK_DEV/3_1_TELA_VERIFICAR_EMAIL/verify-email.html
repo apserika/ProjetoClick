@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Verificando... • Clickdesk</title>
+  
+  <link rel="stylesheet" href="../shared/styles/clickdesk-base.css" />
+  <link rel="stylesheet" href="../shared/styles/auth-styles.css" />
+  <style>
+    /* Estilo simples de loading */
+    .spinner {
+      width: 48px;
+      height: 48px;
+      border: 5px solid var(--outline);
+      border-bottom-color: var(--brand);
+      border-radius: 50%;
+      display: inline-block;
+      animation: rotation 1s linear infinite;
+      margin: 24px 0;
+    }
+    @keyframes rotation {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+  </style>
+</head>
+<body>
+    <script src="verify-email.js"></script>
+  <main class="auth-page">
+    <div class="login-container">
+      <div class="login-branding">
+        <div class="branding-content">
+          <h1 class="clickdesk-logo">Clickdesk</h1>
+          <p class="clickdesk-subtitle">Sistema de Gerenciamento de Chamados</p>
+        </div>
+      </div>
+
+      <div class="auth-card" style="text-align: center;">
+        <header class="auth-header">
+          <h2 class="auth-title" id="status-title">Verificando...</h2>
+          <p class="auth-subtitle" id="status-message">Aguarde um momento, estamos validando sua conta.</p>
+        </header>
+
+        <div class="spinner" id="loading-spinner"></div>
+        
+        <div id="error-message" class="auth-alert error" style="display: none;"></div>
+
+        <div class="signin-section" id="actions-section" style="display: none;">
+          <a href="../1_TELA_DE_LOGIN/login.html" class="signin-link">Voltar para o Login</a>
+        </div>
+      </div>
+    </div>
+  </main>
+</body>
+</html>
